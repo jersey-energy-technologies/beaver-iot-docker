@@ -1,14 +1,14 @@
 # Beaver IoT Docker
 
-[![Build Docker Image](https://github.com/Milesight-IoT/beaver-iot-docker/actions/workflows/run-build.yaml/badge.svg)](https://github.com/Milesight-IoT/beaver-iot-docker/actions/workflows/run-build.yaml)
+[![Build Docker Image](https://github.com/jersey-energy-technologies/beaver-iot-docker/actions/workflows/run-build.yaml/badge.svg)](https://github.com/jersey-energy-technologies/beaver-iot-docker/actions/workflows/run-build.yaml)
 
 ## Requirements
 
-- Docker: Version 20.10 or higher
+- Docker Engine: Version 29 or higher
 
 ## Deployment
 
-Please refer to the [deployment documentation](https://www.milesight.com/beaver-iot/docs/dev-guides/deployment/)
+Please refer to the [Milesight deployment documentation](https://www.milesight.com/beaver-iot/docs/dev-guides/deployment/)
 
 ## Build
 
@@ -23,17 +23,13 @@ touch build-docker/.env
 Edit the `.env` configuration file with the following content:
 
 ```dotenv
-# Load the build result to `docker images`
 DOCKER_BUILD_OPTION_LOAD=true
-# Docker registry and repository
-DOCKER_REGISTRY=milesight
-# Image tag
+DOCKER_REPO=ghcr.io/jersey-energy-technologies
 PRODUCTION_TAG=latest
-# Git repository URLs and branches
-WEB_GIT_REPO_URL=https://github.com/Milesight-IoT/beaver-iot-web.git
-WEB_GIT_BRANCH=origin/release
-API_GIT_REPO_URL=https://github.com/Milesight-IoT/beaver-iot.git
-API_GIT_BRANCH=origin/release
+WEB_GIT_REPO_URL=https://github.com/jersey-energy-technologies/beaver-iot-web.git
+WEB_GIT_BRANCH=origin/main
+API_GIT_REPO_URL=https://github.com/jersey-energy-technologies/beaver-iot.git
+API_GIT_BRANCH=origin/main
 ```
 
 > The subsequent build steps will use the configurations in this file, whether you use build.sh or docker compose.
