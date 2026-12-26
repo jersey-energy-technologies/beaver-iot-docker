@@ -18,6 +18,9 @@ COPY --from=api-builder /beaver-iot-api/application/application-standard/target/
 COPY default_local_blueprint.zip* /
 
 RUN apk add --no-cache fontconfig ttf-dejavu font-noto font-noto-cjk font-noto-emoji
+RUN addgroup -S -g 10001 beaver && adduser -S -D -H -u 10001 -G beaver beaver \
+    && mkdir -p /beaver-iot \
+    && chown -R beaver:beaver /beaver-iot
 
 # Create folder for spring
 VOLUME /tmp
@@ -34,6 +37,8 @@ ENV BLUEPRINT_LIBRARY_DEFAULT_ADDRESS_LOCAL_ZIP_FILE=/default_local_blueprint.zi
 EXPOSE 9200
 EXPOSE 1883
 EXPOSE 8083
+
+USER beaver
 
 COPY docker-entrypoint.sh /docker-entrypoint.sh
 ENTRYPOINT ["/docker-entrypoint.sh"]

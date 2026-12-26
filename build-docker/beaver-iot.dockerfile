@@ -4,8 +4,12 @@ ARG BASE_WEB_IMAGE=ghcr.io/jersey-energy-technologies/beaver-iot-web
 FROM ${BASE_WEB_IMAGE} AS web
 
 FROM ${BASE_API_IMAGE} AS monolith
+USER root
 COPY --from=web /web /web
-RUN apk add --no-cache envsubst nginx nginx-mod-http-headers-more
+RUN apk add --no-cache envsubst nginx nginx-mod-http-headers-more libcap-utils \
+    && setcap 'cap_net_bind_service=+ep' /usr/sbin/nginx \
+    && mkdir -p /run/nginx \
+    && chown -R beaver:beaver /run/nginx /etc/nginx/conf.d /var/cache/nginx /var/log/nginx /web
 COPY nginx/envsubst-on-templates.sh /envsubst-on-templates.sh
 COPY nginx/main.conf /etc/nginx/nginx.conf
 COPY nginx/templates /etc/nginx/templates
@@ -23,3 +27,5 @@ EXPOSE 8083
 
 ENTRYPOINT ["/docker-entrypoint.sh"]
 CMD ["/bin/sh", "-c", "/envsubst-on-templates.sh && nginx && java -Dloader.path=${HOME}/beaver-iot/integrations ${JAVA_OPTS} -jar /application.jar ${SPRING_OPTS}"]
+
+USER beaver

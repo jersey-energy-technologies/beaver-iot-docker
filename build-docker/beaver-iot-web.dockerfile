@@ -12,7 +12,12 @@ RUN git checkout ${WEB_GIT_BRANCH} && npm install -g pnpm && pnpm install && pnp
 
 FROM alpine:3.20 AS web
 COPY --from=web-builder /beaver-iot-web/apps/web/dist /web
-RUN apk add --no-cache envsubst nginx nginx-mod-http-headers-more
+RUN apk add --no-cache envsubst nginx nginx-mod-http-headers-more libcap-utils \
+    && addgroup -S -g 10001 beaver \
+    && adduser -S -D -H -u 10001 -G beaver beaver \
+    && setcap 'cap_net_bind_service=+ep' /usr/sbin/nginx \
+    && mkdir -p /run/nginx \
+    && chown -R beaver:beaver /run/nginx /etc/nginx/conf.d /var/cache/nginx /var/log/nginx
 COPY nginx/envsubst-on-templates.sh /envsubst-on-templates.sh
 COPY nginx/main.conf /etc/nginx/nginx.conf
 COPY nginx/templates /etc/nginx/templates
@@ -25,9 +30,8 @@ ENV MQTT_BROKER_MOQUETTE_WEBSOCKET_PORT=8083
 
 EXPOSE 80
 
-# Create folder for PID file
-RUN mkdir -p /run/nginx
-
 COPY docker-entrypoint.sh /docker-entrypoint.sh
 ENTRYPOINT ["/docker-entrypoint.sh"]
 CMD ["/bin/sh", "-c", "/envsubst-on-templates.sh && nginx -g 'daemon off;'"]
+
+USER beaver
