@@ -19,7 +19,7 @@ fi
 # config
 BUILD_TARGET=${BUILD_TARGET:-"web,api,monolith"}
 TARGET_PLATFORM=$TARGET_PLATFORM
-DOCKER_REPO=${DOCKER_REPO:-"milesight"}
+DOCKER_REPO=${DOCKER_REPO:-"ghcr.io/jersey-energy-technologies"}
 BUILD_LATEST=${BUILD_LATEST:-true}
 PRODUCTION_TAG=${PRODUCTION_TAG:-"latest"}
 DOCKER_FILE=$DOCKER_FILE
@@ -29,14 +29,14 @@ DOCKER_BUILD_OPTION_REMOVE=${DOCKER_BUILD_OPTION_REMOVE:-false}
 DOCKER_BUILD_OPTION_NO_CACHE=${DOCKER_BUILD_OPTION_NO_CACHE:-true}
 
 # build args
-API_GIT_REPO_URL=${API_GIT_REPO_URL:-"https://github.com/milesight-iot/beaver-iot.git"}
-API_GIT_BRANCH=${API_GIT_BRANCH:-"origin/release"}
+API_GIT_REPO_URL=${API_GIT_REPO_URL:-"https://github.com/jersey-energy-technologies/beaver-iot.git"}
+API_GIT_BRANCH=${API_GIT_BRANCH:-"origin/main"}
 API_MVN_PROFILE=${API_MVN_PROFILE:-"release"}
 API_MVN_SNAPSHOT_REPO_ID=${API_MVN_SNAPSHOT_REPO_ID:-"central-portal-snapshots"}
 API_MVN_SNAPSHOT_REPO_URL=${API_MVN_SNAPSHOT_REPO_URL:-"https://central.sonatype.com/repository/maven-snapshots/"}
 BLUEPRINT_DEFAULT_LOCAL_ZIP_URL=$BLUEPRINT_DEFAULT_LOCAL_ZIP_URL
-WEB_GIT_REPO_URL=${WEB_GIT_REPO_URL:-"https://github.com/milesight-iot/beaver-iot-web.git"}
-WEB_GIT_BRANCH=${WEB_GIT_BRANCH:-"origin/release"}
+WEB_GIT_REPO_URL=${WEB_GIT_REPO_URL:-"https://github.com/jersey-energy-technologies/beaver-iot-web.git"}
+WEB_GIT_BRANCH=${WEB_GIT_BRANCH:-"origin/main"}
 BASE_API_IMAGE=${BASE_API_IMAGE:-"$DOCKER_REPO/beaver-iot-api:$PRODUCTION_TAG"}
 BASE_WEB_IMAGE=${BASE_WEB_IMAGE:-"$DOCKER_REPO/beaver-iot-web:$PRODUCTION_TAG"}
 
@@ -71,7 +71,7 @@ function do_build() {
       args+=(--load)
     fi
     # add tag for local storage
-    args+=(-t "milesight/${PRODUCTION_NAME}:${PRODUCTION_TAG}")
+    args+=(-t "${DOCKER_REPO}/${PRODUCTION_NAME}:${PRODUCTION_TAG}")
   fi
 
   if [ "$DOCKER_BUILD_OPTION_REMOVE" == "true" ]; then
@@ -86,7 +86,7 @@ function do_build() {
     args+=(-t "${DOCKER_REPO}/${PRODUCTION_NAME}:latest")
     if [ "$DOCKER_BUILD_OPTION_PUSH" != "true" ]; then
       # add tag for local storage
-      args+=(-t "milesight/${PRODUCTION_NAME}:latest")
+      args+=(-t "${DOCKER_REPO}/${PRODUCTION_NAME}:latest")
     fi
   fi
 
@@ -136,18 +136,18 @@ show_help() {
   echo "Environments:"
   echo "  BUILD_TARGET=[beaver-iot-api|beaver-iot-web|beaver-iot]                 Build targets, split by comma."
   echo "  TARGET_PLATFORM=[linux/amd64|linux/arm64]                               Target platform, split by comma. If provided, buildx buildkit is required."
-  echo "  DOCKER_REPO=<registry>/<repository>                                     Docker registry and repository."
+  echo "  DOCKER_REPO=<registry>/<namespace>                                      Docker registry and namespace. Defaults to ghcr.io/jersey-energy-technologies."
   echo "  BUILD_LATEST=[true|false]                                               Tag built image with 'latest'. Default set to 'true'."
   echo "  PRODUCTION_TAG=1.0.0                                                    Tag built image with specific tag."
   echo "  DOCKER_BUILD_OPTION_PUSH=[true|false]                                   Push built image to registry."
   echo "  DOCKER_BUILD_OPTION_LOAD=[true|false]                                   Export built image to local containerd image store."
   echo "  DOCKER_BUILD_OPTION_REMOVE=[true|false]                                 Remove intermediate containers."
   echo "  DOCKER_BUILD_OPTION_NO_CACHE=[true|false]                               Do not use cache. Default set to 'true' to ensure latest source code is always pulled from git."
-  echo "  API_GIT_REPO_URL=https://github.com/milesight-iot/beaver-iot.git        Git repository for Beaver IoT API."
+  echo "  API_GIT_REPO_URL=https://github.com/jersey-energy-technologies/beaver-iot.git Git repository for Beaver IoT API."
   echo "  BLUEPRINT_DEFAULT_LOCAL_ZIP_URL                                         Default zip file url for Beaver IoT Blueprint."
-  echo "  API_GIT_BRANCH=origin/release                                           Git branch for Beaver IoT API."
-  echo "  WEB_GIT_REPO_URL=https://github.com/milesight-iot/beaver-iot-web.git    Git repository for Beaver IoT Web."
-  echo "  WEB_GIT_BRANCH=origin/release                                           Git branch for Beaver IoT Web."
+  echo "  API_GIT_BRANCH=origin/main                                              Git branch for Beaver IoT API."
+  echo "  WEB_GIT_REPO_URL=https://github.com/jersey-energy-technologies/beaver-iot-web.git Git repository for Beaver IoT Web."
+  echo "  WEB_GIT_BRANCH=origin/main                                              Git branch for Beaver IoT Web."
   exit 0
 }
 

@@ -1,30 +1,30 @@
 services:
   web:
-    image: "${DOCKER_REPO:-milesight}/beaver-iot-web"
+    image: "${DOCKER_REPO:-ghcr.io/jersey-energy-technologies}/beaver-iot-web"
     build:
       context: .
       dockerfile: ./beaver-iot-web.dockerfile
       target: web
       network: host
       args:
-        - "WEB_GIT_REPO_URL=${WEB_GIT_REPO_URL:-}"
-        - "WEB_GIT_BRANCH=${WEB_GIT_BRANCH:-origin/develop}"
+        - "WEB_GIT_REPO_URL=${WEB_GIT_REPO_URL:-https://github.com/jersey-energy-technologies/beaver-iot-web.git}"
+        - "WEB_GIT_BRANCH=${WEB_GIT_BRANCH:-origin/main}"
       tags:
-        - "${DOCKER_REPO:-milesight}/beaver-iot-web:${PRODUCTION_TAG:-latest}"
+        - "${DOCKER_REPO:-ghcr.io/jersey-energy-technologies}/beaver-iot-web:${PRODUCTION_TAG:-latest}"
   api:
-    image: "${DOCKER_REPO:-milesight}/beaver-iot-api"
+    image: "${DOCKER_REPO:-ghcr.io/jersey-energy-technologies}/beaver-iot-api"
     build:
       context: .
       dockerfile: ./beaver-iot-api.dockerfile
       target: api
       network: host
       args:
-        - "API_GIT_REPO_URL=${API_GIT_REPO_URL:-}"
-        - "API_GIT_BRANCH=${API_GIT_BRANCH:-origin/dev}"
+        - "API_GIT_REPO_URL=${API_GIT_REPO_URL:-https://github.com/jersey-energy-technologies/beaver-iot.git}"
+        - "API_GIT_BRANCH=${API_GIT_BRANCH:-origin/main}"
       tags:
-        - "${DOCKER_REPO:-milesight}/beaver-iot-api:${PRODUCTION_TAG:-latest}"
+        - "${DOCKER_REPO:-ghcr.io/jersey-energy-technologies}/beaver-iot-api:${PRODUCTION_TAG:-latest}"
   monolith:
-    image: "${DOCKER_REPO:-milesight}/beaver-iot"
+    image: "${DOCKER_REPO:-ghcr.io/jersey-energy-technologies}/beaver-iot"
     depends_on:
       - web
       - api
@@ -34,11 +34,11 @@ services:
       target: monolith
       network: host
       args:
-        - "API_GIT_REPO_URL=${API_GIT_REPO_URL:-}"
+        - "API_GIT_REPO_URL=${API_GIT_REPO_URL:-https://github.com/jersey-energy-technologies/beaver-iot.git}"
         - "API_GIT_BRANCH=${API_GIT_BRANCH:-origin/main}"
-        - "WEB_GIT_REPO_URL=${WEB_GIT_REPO_URL:-}"
+        - "WEB_GIT_REPO_URL=${WEB_GIT_REPO_URL:-https://github.com/jersey-energy-technologies/beaver-iot-web.git}"
         - "WEB_GIT_BRANCH=${WEB_GIT_BRANCH:-origin/main}"
-        - "BASE_API_IMAGE=${DOCKER_REPO:-milesight}/beaver-iot-api:${PRODUCTION_TAG:-latest}"
-        - "BASE_WEB_IMAGE=${DOCKER_REPO:-milesight}/beaver-iot-web:${PRODUCTION_TAG:-latest}"
+        - "BASE_API_IMAGE=${DOCKER_REPO:-ghcr.io/jersey-energy-technologies}/beaver-iot-api:${PRODUCTION_TAG:-latest}"
+        - "BASE_WEB_IMAGE=${DOCKER_REPO:-ghcr.io/jersey-energy-technologies}/beaver-iot-web:${PRODUCTION_TAG:-latest}"
       tags:
-        - "${DOCKER_REPO:-milesight}/monolith:${PRODUCTION_TAG:-latest}"
+        - "${DOCKER_REPO:-ghcr.io/jersey-energy-technologies}/beaver-iot:${PRODUCTION_TAG:-latest}"

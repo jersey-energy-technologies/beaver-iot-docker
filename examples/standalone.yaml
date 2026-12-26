@@ -10,11 +10,11 @@ services:
       - "./target/standalone/nginx/conf.d/:/etc/nginx/conf.d/"
   web:
     container_name: beaver-iot-web
-    image: milesight/beaver-iot-web:latest
+    image: ghcr.io/jersey-energy-technologies/beaver-iot-web:latest
     restart: always
   api:
     container_name: beaver-iot-api
-    image: milesight/beaver-iot-api:latest
+    image: ghcr.io/jersey-energy-technologies/beaver-iot-api:latest
     restart: always
     ports:
       # mqtt

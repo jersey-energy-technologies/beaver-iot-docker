@@ -1,5 +1,5 @@
-ARG BASE_API_IMAGE=milesight/beaver-iot-api
-ARG BASE_WEB_IMAGE=milesight/beaver-iot-web
+ARG BASE_API_IMAGE=ghcr.io/jersey-energy-technologies/beaver-iot-api
+ARG BASE_WEB_IMAGE=ghcr.io/jersey-energy-technologies/beaver-iot-web
 
 FROM ${BASE_WEB_IMAGE} AS web
 
